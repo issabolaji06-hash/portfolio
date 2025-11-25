@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Portfolio</title>
+
+  <style>
+    /* ---------- Global ---------- */
+    :root{
+      --accent:#ff9800;
+      --bg:#f5f5f7;
+      --text:#222;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.85);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit}
+
+    /* ---------- Container helper ---------- */
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    /* ---------- Header / Nav ---------- */
+    header{
+      background:linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0));
+      backdrop-filter: blur(6px);
+      position:sticky;
+      top:0;
+      z-index:50;
+      border-bottom:1px solid rgba(0,0,0,0.04);
+    }
+    .nav-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      font-size:18px;
+      color:var(--text);
+    }
+    .brand .logo-badge{
+      width:40px;
+      height:40px;
+      border-radius:8px;
+      background:linear-gradient(135deg,var(--accent), #e67e00);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:800;
+      box-shadow:0 6px 18px rgba(255,152,0,0.15);
+    }
+    nav a{
+      margin-left:18px;
+      text-decoration:none;
+      color:var(--text);
+      font-weight:600;
+      font-size:15px;
+    }
+    .nav-links{display:flex; align-items:center;}
+
+    /* ---------- Home / Hero ---------- */
+    #home{
+      min-height:84vh;
+      display:flex;
+      align-items:center;
+      color:white;
+      position:relative;
+      background-image: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('/mnt/data/68eb7dfb-f9ae-4d2b-9a1a-7ad757b404cc.png');
+      background-size:cover;
+      background-position:center;
+    }
+    .hero-inner{
+      padding:80px 20px;
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:32px;
+      align-items:center;
+    }
+    .hero-text h1{ font-size:40px; margin:0 0 12px; line-height:1.05; }
+    .hero-text p{ margin:0 0 18px; font-size:18px; color:rgba(255,255,255,0.92); max-width:640px; }
+    .cta-row{ display:flex; gap:12px; align-items:center; }
+    .btn{
+      background:var(--accent);
+      color:white;
+      padding:12px 18px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:700;
+    }
+    .profile-card{
+      background:var(--glass);
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.18);
+      color:var(--text);
+    }
+    .profile-card img{ width:100%; border-radius:10px; display:block; }
+
+    /* ---------- About ---------- */
+    #about{ padding:60px 20px; }
+    .about-grid{ display:grid; grid-template-columns: 1fr 360px; gap:28px; max-width:var(--max-width); margin:0 auto; }
+    .about-text h2{ margin:0 0 12px; font-size:28px; color:var(--text); }
+    .about-text p{ margin:0 0 18px; color:#444; line-height:1.6; }
+
+    /* ---------- Skills ---------- */
+    #skills{ padding:48px 20px; background:linear-gradient(180deg, rgba(255,152,0,0.03), transparent); }
+    .skills-wrap{ max-width:var(--max-width); margin:0 auto; display:grid; gap:18px; }
+    .skill-list{ display:flex; flex-wrap:wrap; gap:12px; }
+    .skill-pill{ background:white; border-radius:999px; padding:8px 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); font-weight:600; }
+
+    /* ---------- Projects ---------- */
+    #projects{ padding:60px 20px; }
+    .projects-grid{ max-width:var(--max-width); margin:0 auto; display:grid; gap:20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .project-card{ background:var(--card); padding:14px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.06); overflow:hidden; display:flex; flex-direction:column; gap:10px; }
+    .project-card img{ width:100%; height:160px; object-fit:cover; border-radius:8px; }
+    .project-card h3{ margin:0; font-size:18px; }
+    .project-card p{ margin:0; color:#555; flex:1; }
+
+    /* ---------- Contact ---------- */
+    #contact{ padding:60px 20px; background:#fafafa; }
+    .contact-card{ max-width:700px; margin:0 auto; background:var(--card); padding:20px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.06); }
+    .contact-card input, .contact-card textarea{ width:100%; padding:10px 12px; border-radius:8px; border:1px solid #e6e6e9; margin-bottom:10px; font-size:15px; }
+    .contact-card button{ background:var(--accent); color:white; padding:12px 14px; border-radius:8px; border:0; font-weight:700; cursor:pointer; }
+
+    /* ---------- Footer ---------- */
+    footer{ padding:28px 20px; text-align:center; color:#666; font-size:14px; }
+    footer .small{ color:#999; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:920px){
+      .hero-inner{ grid-template-columns: 1fr; text-align:center; }
+      .about-grid{ grid-template-columns: 1fr; }
+    }
+    @media (max-width:520px){
+      header .nav-links{ display:none; } /* simple hide for tiny screens (we'll add menu later if you want) */
+      .hero-text h1{ font-size:28px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <div class="container nav-row">
+      <div class="brand">
+        <div class="logo-badge">MB</div>
+        <div>
+          <div style="font-size:14px; opacity:0.9;">My Portfolio</div>
+          <div style="font-size:12px; opacity:0.6;">Web & UI</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== HOME / HERO ====== -->
+  <section id="home" aria-label="Home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Hi — I'm <span style="color:var(--accent);">BOLAJI ISSA</span></h1>
+        <p>I build clean, friendly websites and interfaces. I like making things that people enjoy using.</p>
+        <div class="cta-row">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn" href="#contact" style="background:rgba(255,255,255,0.14); color:white; font-weight:700; border:1px solid rgba(255,255,255,0.12);">Get in Touch</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-hidden="true">
+        <img src="portfolio.jpg" alt="Profile or hero image">
+        <div style="margin-top:12px; font-weight:700;">BOLAJI ISSA</div>
+        <div style="font-size:13px; opacity:0.75;">Junior Frontend Developer</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about" aria-label="About">
+    <div class="about-grid container">
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>I'm a passionate young developer who enjoys turning ideas into real websites. I love learning new things, solving problems, and building projects that make people smile.</p>
+        <p>I focus on HTML, CSS, and clean design. I like working on small teams and learning from my teachers and friends.</p>
+      </div>
+
+      <div style="display:grid; gap:12px;">
+        <div style="background:linear-gradient(90deg,#fff,#fff7f2); padding:16px; border-radius:10px;">
+          <strong>Education</strong>
+          <div style="font-size:13px; color:#555; margin-top:6px;">High School — Computer Studies</div>
+        </div>
+
+        <div style="background:linear-gradient(90deg,#fff,#fff7f2); padding:16px; border-radius:10px;">
+          <strong>Interests</strong>
+          <div style="font-size:13px; color:#555; margin-top:6px;">Design, Coding, Photography</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SKILLS ====== -->
+  <section id="skills" aria-label="Skills">
+    <div class="container skills-wrap">
+      <h2 style="margin:0 0 8px;">Skills</h2>
+      <div class="skill-list">
+        <div class="skill-pill">HTML</div>
+        <div class="skill-pill">CSS</div>
+        <div class="skill-pill">Responsive Design</div>
+        <div class="skill-pill">JavaScript (Basics)</div>
+        <div class="skill-pill">Git</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJECTS ====== -->
+  <section id="projects" aria-label="Projects">
+    <div class="container">
+      <h2 style="margin:0 0 18px;">Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <img src="portfolio1.jpg" alt="Project 1">
+          <h3>Project One — Landing Page</h3>
+          <p>A clean landing page built with HTML and CSS. Focused on clear layout and typography.</p>
+        </article>
+
+        <article class="project-card">
+          <img src="portfolio2.jpg" alt="Project 2">
+          <h3>Project Two — Portfolio</h3>
+          <p>A personal portfolio to show projects and skills. Designed to be simple and friendly.</p>
+        </article>
+
+        <article class="project-card">
+          <img src="portfolio3.jpg" alt="Project 3">
+          <h3>Project Three — Small App UI</h3>
+          <p>A small interface for a demo app. Practiced component layout and spacing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact" aria-label="Contact">
+    <div class="contact-card container">
+      <h2 style="margin-top:0;">Contact Me</h2>
+      <p style="margin:0 0 12px;">Want to talk about a project or say hello? Send a message below.</p>
+
+      <form onsubmit="event.preventDefault(); alert('Message sent (demo).');" style="margin-top:12px;">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea placeholder="Your message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:10px;">📍 24 School Lane, Your City — 📞 +234 8156117009 — ✉️ you@example.com</div>
+      <div class="small">© 2025 Your Name. Built with ♥ for school.</div>
+    </div>
+  </footer>
